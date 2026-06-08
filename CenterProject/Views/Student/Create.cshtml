@@ -1,0 +1,126 @@
+﻿@model StudentViewModel
+
+
+@inject IGroupRepo groupRepo
+
+@{
+    ViewData["Title"] = "Enroll New Student";
+   var x  = new SelectList(groupRepo.GetAll(), "Id", "Name");
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h2 class="fw-bold text-dark mb-1" style="font-size: 1.75rem;">New Enrollment</h2>
+        <p class="text-muted small mb-0">Fill in the student details to create a new active record.</p>
+    </div>
+    <div>
+        <a asp-action="Index" class="btn btn-light border d-flex align-items-center gap-2 px-3 fw-medium" style="color: #4a5568;">
+            <i class="bi bi-arrow-left"></i> Back to Directory
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3 p-4 bg-white" style="max-width: 850px;">
+
+    <form asp-action="SaveCreate" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <label asp-for="FullName" class="form-label fw-semibold text-dark small">Full Name <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-person"></i></span>
+                    <input asp-for="FullName" class="form-control border-start-0" placeholder="e.g. John Doe" required />
+                </div>
+                <span asp-validation-for="FullName" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Phone" class="form-label fw-semibold text-dark small">Student Phone <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-telephone"></i></span>
+                    <input asp-for="Phone" class="form-control border-start-0" placeholder="+1 (555) 000-0000" required />
+                </div>
+                <span asp-validation-for="Phone" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ParentPhone" class="form-label fw-semibold text-dark small">Parent Phone (Optional)</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-person-hearts"></i></span>
+                    <input asp-for="ParentPhone" class="form-control border-start-0" placeholder="+1 (555) 000-0000" />
+                </div>
+                <span asp-validation-for="ParentPhone" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="JoinDate" class="form-label fw-semibold text-dark small">Join Date <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-calendar3"></i></span>
+                    <input asp-for="JoinDate" type="date" class="form-control border-start-0" value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                </div>
+                <span asp-validation-for="JoinDate" class="text-danger small d-block mt-1"></span>
+            </div>
+
+
+
+            <div class="col-md-6">
+                <label asp-for="Group" class="form-label fw-semibold text-dark small">Assign to Study Group <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-journal-bookmark"></i></span>
+
+                    <select asp-for="GroupId" class="form-select border-start-0 text-dark"
+                            asp-items="@x" required style="font-size: 0.95rem;">
+                        <option value="0">-- Select a Group --</option>
+                    </select>
+                </div>
+                <span asp-validation-for="GroupId" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Status" class="form-label fw-semibold text-dark small">Account Status</label>
+                <div class="d-flex align-items-center gap-3 mt-2">
+                    <div class="form-check form-switch fs-5 mb-0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="statusSwitch" checked style="cursor: pointer;">
+                        <input type="hidden" asp-for="Status" id="statusHidden" value="@((int)StudentStatus.Active)" />
+                    </div>
+                    <span class="text-muted small" id="statusLabel">Active</span>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="my-4 opacity-25">
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Index" class="btn btn-light border px-4 fw-medium" style="color: #4a5568;">Cancel</a>
+            <button type="submit" class="btn btn-primary px-4 fw-medium" style="background-color: #1e293b; border: none;">
+                <i class="bi bi-check-lg me-1"></i> Register Student
+            </button>
+        </div>
+    </form>
+
+</div>
+
+@section Scripts {
+    <script>
+        const statusSwitch = document.getElementById('statusSwitch');
+        const statusHidden = document.getElementById('statusHidden');
+        const statusLabel = document.getElementById('statusLabel');
+
+        statusSwitch.addEventListener('change', function() {
+            if(this.checked) {
+                statusHidden.value = "@((int)StudentStatus.Active)";
+                statusLabel.textContent = "Active";
+                statusLabel.className = "text-muted small";
+            } else {
+                statusHidden.value = "@((int)StudentStatus.Stopped)";
+                statusLabel.textContent = "Stopped";
+                statusLabel.className = "text-danger small";
+            }
+        });
+    </script>
+
+    <partial name="_ValidationScriptsPartial" />
+}

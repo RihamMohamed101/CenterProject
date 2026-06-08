@@ -1,0 +1,81 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EduManager Pro</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="m-0 p-0 overflow-hidden" style="height: 100vh; width: 100vw; font-family: system-ui, -apple-system, sans-serif;">
+
+    <div class="d-flex" style="height: 100vh; width: 100vw; background-color: #f8f9fa;">
+
+        <div class="d-flex flex-column flex-shrink-0 p-3 text-white" style="width: 260px; background-color: #1e293b; height: 100vh;">
+            <div class="mb-2 mt-1 ps-2">
+                <h5 class="fw-bold mb-0" style="letter-spacing: 0.5px;">EduManager Pro</h5>
+                <small class="text-muted" style="font-size: 0.75rem; color: #94a3b8 !important;">Admin Console</small>
+            </div>
+
+            <button class="btn btn-primary my-3 py-2 w-100 d-flex align-items-center justify-content-center gap-2" style="background-color: #3b82f6; border: none; font-weight: 500;">
+                <i class="bi bi-plus-lg"></i> New Enrollment
+            </button>
+
+            <hr class="my-2" style="border-color: #334155;">
+
+            <ul class="nav nav-pills flex-column mb-auto gap-1">
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-white opacity-75 d-flex align-items-center gap-3 py-2 px-3">
+                        <i class="bi bi-grid-1x2"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Student" asp-action="index" class="nav-link text-white d-flex align-items-center gap-3 py-2 px-3" style="background-color: #334155; font-weight: 500; border-radius: 8px;">
+                        <i class="bi bi-people"></i> Students
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Group" asp-action="index" class="nav-link text-white opacity-75 d-flex align-items-center gap-3 py-2 px-3">
+                        <i class="bi bi-collection"></i> Groups
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link text-white opacity-75 d-flex align-items-center gap-3 py-2 px-3">
+                        <i class="bi bi-calendar-check"></i> Attendance
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link text-white opacity-75 d-flex align-items-center gap-3 py-2 px-3">
+                        <i class="bi bi-credit-card"></i> Payments
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link text-white opacity-75 d-flex align-items-center gap-3 py-2 px-3">
+                        <i class="bi bi-file-earmark-text"></i> Exams
+                    </a>
+                </li>
+            </ul>
+
+            <hr class="my-2" style="border-color: #334155;">
+
+        </div>
+
+        <div class="flex-grow-1 d-flex flex-column" style="height: 100vh; overflow: hidden;">
+
+         
+
+            <div class="p-4 flex-grow-1" style="overflow-y: auto; background-color: #f8f9fa;">
+                @RenderBody()
+            </div>
+
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

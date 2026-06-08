@@ -1,0 +1,5 @@
+.form-control:focus {
+    border-color: #dee2e6 !important; /* خليه يحتفظ بنفس لون الـ Border الرمادي العادي */
+    box-shadow: none !important; /* دي اللي بتلغي الـ Glow الأزرق تماماً */
+    outline: 0 !important; /* زيادة أمان لبعض المتصفحات */
+}

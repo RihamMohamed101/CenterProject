@@ -1,0 +1,109 @@
+﻿@model Groupp
+
+@{
+    ViewData["Title"] = "Group Details";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h2 class="fw-bold text-dark mb-1" style="font-size: 1.75rem;">Group Overview</h2>
+        <p class="text-muted small mb-0">Full details, schedule, and capacity settings for this educational group.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-light border d-flex align-items-center gap-2 px-3 fw-medium" style="color: #4a5568;">
+            <i class="bi bi-arrow-left"></i> Back to Groups
+        </a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary d-flex align-items-center gap-2 px-3 fw-medium" style="background-color: #1e293b; border: none;">
+            <i class="bi bi-pencil-square"></i> Edit Group
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 p-4 text-center bg-white h-100">
+            <div class="rounded-3 bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center mx-auto mb-3"
+                 style="width: 80px; height: 80px; font-size: 2.5rem;">
+                <i class="bi bi-journal-bookmark-fill"></i>
+            </div>
+
+            <h4 class="fw-bold text-dark mb-2">@Model.Name</h4>
+
+            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill fs-6 fw-medium d-inline-block mx-auto mb-2">
+                <i class="bi bi-shield-check me-1"></i> Active Group
+            </span>
+
+            <hr class="my-4 opacity-25">
+
+            <div class="bg-light p-3 rounded-3 border">
+                <small class="text-muted d-block text-uppercase fw-bold mb-1" style="font-size: 0.7rem; letter-spacing: 0.5px;">
+                    Group Fees</style>
+                    <h3 class="fw-extrabold text-dark mb-0">@Html.DisplayFor(model => model.Price)</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-3 bg-white p-4 h-100">
+
+                <div class="mb-4">
+                    <h6 class="text-uppercase text-muted fw-bold mb-3" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <i class="bi bi-info-circle me-2 text-primary"></i> Basic Settings
+                    </h6>
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block mb-1">Official Name</small>
+                            <span class="text-dark fw-bold fs-5">@Model.Name</span>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block mb-1">Cost per Student</small>
+                            <span class="text-dark fw-semibold fs-5 text-success">
+                                @Html.DisplayFor(model => model.Price)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4 opacity-25">
+
+                <div>
+                    <h6 class="text-uppercase text-muted fw-bold mb-3" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <i class="bi bi-calendar-event me-2 text-primary"></i> Schedule & Capacity
+                    </h6>
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block mb-1">Weekly Schedule</small>
+                            <span class="text-dark fw-medium fs-6">
+                                <i class="bi bi-clock text-muted me-2"></i>
+                                @(string.IsNullOrEmpty(Model.Schedule) ? "Not Configured Yet" : Model.Schedule)
+                            </span>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block mb-1">Maximum Student Limit</small>
+                            <div class="d-flex align-items-center gap-2 mt-1">
+                                <span class="badge bg-dark px-2 py-1 fw-mono">@Model.MaxStudents Students</span>
+                                <span class="text-muted small">max capacity</span>
+                            </div>
+
+                            <div class="progress mt-2" style="height: 6px; max-width: 250px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="@Model.MaxStudents"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 bg-yellow bg-opacity-10 p-3 rounded-3 border border-warning border-opacity-25 d-flex align-items-start gap-3" style="background-color: #fffbeb;">
+                    <i class="bi bi-lightbulb text-warning fs-4"></i>
+                    <div>
+                        <h6 class="fw-bold text-dark mb-1" style="font-size: 0.9rem;">Quick Tip</h6>
+                        <p class="text-muted small mb-0">When students enroll in this center, you can link them directly to this group via the Student Directory to track attendance and payments.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
