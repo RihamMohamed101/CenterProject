@@ -2,10 +2,13 @@
 using BLL.Interfaces;
 using CenterProject.ViewModel;
 using DAL.DomainModel;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CenterProject.Controllers
 {
+
+    [Authorize]
     public class StudentController : Controller
     {
 

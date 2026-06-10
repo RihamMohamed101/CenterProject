@@ -1,0 +1,72 @@
+﻿@model SignUpViewModel
+
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="d-flex justify-content-center align-items-center my-5">
+    <div class="card border-0 shadow-sm rounded-3 p-4 bg-white" style="width: 100%; max-width: 500px;">
+
+        <div class="text-center mb-4">
+            <h3 class="fw-bold text-dark mb-1">Get Started</h3>
+            <p class="text-muted small">Create your account to join the center system</p>
+        </div>
+
+        <form asp-action="SignUp" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold text-dark small">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+                    <input asp-for="Email" type="email" class="form-control border-start-0" placeholder="name@example.com" required />
+                </div>
+                <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-semibold text-dark small">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Password" class="form-control border-start-0" placeholder="••••••••" required />
+                </div>
+                <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RePassword" class="form-label fw-semibold text-dark small">Confirm Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-shield-lock"></i></span>
+                    <input asp-for="RePassword" class="form-control border-start-0" placeholder="••••••••" required />
+                </div>
+                <span asp-validation-for="RePassword" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="mb-4">
+                <div class="form-check d-flex align-items-center gap-2">
+                    <input asp-for="IsAgree" type="checkbox" class="form-check-input" id="agreeCheck" required style="cursor: pointer;" />
+                    <label class="form-check-label text-muted small" for="agreeCheck" style="cursor: pointer;">
+                        I agree to the <a href="#" class="text-decoration-none text-primary fw-medium">Terms & Conditions</a>
+                    </label>
+                </div>
+                <span asp-validation-for="IsAgree" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-medium mb-3" style="background-color: #1e293b; border: none;">
+                Sign Up
+            </button>
+
+            <div class="text-center">
+                <p class="text-muted small mb-0">
+                    Already have an account?
+                    <a asp-action="Login" class="text-decoration-none text-primary fw-semibold">Sign In</a>
+                </p>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -2,7 +2,8 @@ using BLL.Interfaces;
 using BLL.Repositories;
 using CenterProject.Helpers;
 using DAL.Data;
-
+using DAL.DomainModel;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace CenterProject
@@ -25,6 +26,16 @@ namespace CenterProject
             builder.Services.AddScoped<IStudentRepo , StudentRepo>();
             builder.Services.AddScoped<IGroupRepo, GrouppRepo>();
 
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(confg =>
+            {
+                confg.Password.RequiredLength = 5;
+                confg.Password.RequireUppercase = false;
+                confg.Password.RequireNonAlphanumeric = false;
+                confg.Password.RequireUppercase = false;
+                confg.Password.RequireLowercase = false;
+                confg.Password.RequireNonAlphanumeric = false;
+            }).AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
+
             builder.Services.AddAutoMapper(cfg =>
             {
                 cfg.AddProfile<MappingProfile>();
@@ -44,6 +55,7 @@ namespace CenterProject
             app.UseHttpsRedirection();
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
